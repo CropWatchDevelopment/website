@@ -6,9 +6,9 @@
 		const now = new Date();
 		const currentYear = now.getFullYear();
 		const startDate = new Date(currentYear, 10, 25, 0, 0, 0, 0); // Nov 25
-		const endDate = new Date(currentYear, 11, 30, 23, 59, 59, 999); // Dec 30
+		const endDate = new Date(currentYear, 11, 26, 12, 0, 0, 0); // Dec 26 noon, exclusive
 
-		return now >= startDate && now <= endDate;
+		return now >= startDate && now < endDate;
 	}
 
 
