@@ -70,7 +70,7 @@ describe('static/christmas-header.js', () => {
 
 	it.each([
 		['before the season starts', new Date(2026, 10, 24, 23, 59, 59, 999)],
-		['after the season ends', new Date(2026, 11, 31, 0, 0, 0, 0)]
+		['once the season ends at noon on Dec 26', new Date(2026, 11, 26, 12, 0, 0, 0)]
 	])('does nothing %s', async (_label, now) => {
 		setReadyState('loading');
 		setMatchMedia(false);
@@ -120,11 +120,11 @@ describe('static/christmas-header.js', () => {
 		expect(document.querySelector('#header-logo')?.getAttribute('src')).toBe(CHRISTMAS_LOGO_PNG);
 	});
 
-	it('waits for DOMContentLoaded and uses the mobile snow count at the inclusive season end', async () => {
+	it('waits for DOMContentLoaded and uses the mobile snow count in the last moment of the season', async () => {
 		setReadyState('loading');
 		setMatchMedia(true);
 		renderHeaderLogo();
-		vi.setSystemTime(new Date(2026, 11, 30, 23, 59, 59, 999));
+		vi.setSystemTime(new Date(2026, 11, 26, 11, 59, 59, 999));
 
 		const addEventListenerSpy = vi.spyOn(document, 'addEventListener');
 
